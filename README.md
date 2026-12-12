@@ -25,12 +25,8 @@ npm start          # serves /out locally to preview the production build
 2. On vercel.com: **Add New → Project → Import** the repo. Vercel detects Next.js; keep the defaults and click **Deploy**.
 3. Optional: in **Settings → Environment Variables** add `NEXT_PUBLIC_SITE_URL` with your final domain (for example `https://firuza.design`) so link previews on LinkedIn and X use the right URL. Redeploy after adding it.
 
-### Netlify
-- **With GitHub:** Add new site → Import from Git → pick the repo. `netlify.toml` already sets the build command (`npm run build`) and publish folder (`out`).
-- **Without GitHub:** run `npm run build` locally, then drag the `out` folder onto app.netlify.com/drop.
-
 ### Custom domain
-Both Vercel and Netlify let you add a domain under the project's **Domains** settings and give you the DNS records to add at your registrar.
+Vercel lets you add a domain under the project's **Domains** settings and give you the DNS records to add at your registrar.
 
 ## Where to edit
 
