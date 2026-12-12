@@ -39,11 +39,11 @@ export const spreads: Record<string, Spread> = {
     <span className="hand">Baku · UTC+4</span>
   </div>
   <p>Senior Product Designer with <mark className="hl">4+ years of experience</mark>, contributing to 15+ products across enterprise SaaS, mobile and complex business platforms.</p>
-  <p>For the last two years I’ve focused on digital transformation in agriculture: turning paper forms and BPMN diagrams into products farmers, operators and managers actually use.</p>
+  <p>For the last two years I’ve focused on digital transformation in agriculture: turning paper forms into products farmers, operators and managers actually use.</p>
   <p>My strength is <b>designing domain-specific solutions for enterprise platforms</b>: I learn how an industry really works, its rules, roles and data, and shape the product around it.</p>
-  <p>I read PRDs, BPMN and ERDs, so I work as a real partner to PMs, BAs and engineers.</p>
+  <p>I read PRDs, business process models and ERDs, so I work as a real partner to PMs, BAs and engineers.</p>
   <div className="note" style={{"maxWidth":"none","marginTop":"14px","padding":"10px 14px"} as React.CSSProperties}>
-    <p style={{"margin":"0","fontSize":"15px"} as React.CSSProperties}><span className="hand" style={{"fontSize":"22px"} as React.CSSProperties}>beyond work ♡</span> I help organize <b>Friends of Figma</b> events in Baku and join Cursor and Goup community meetups.</p>
+    <p style={{"margin":"0","fontSize":"15px"} as React.CSSProperties}><span className="hand" style={{"fontSize":"22px"} as React.CSSProperties}>beyond work ♡</span> I’m a community builder at <b>Friends of Figma Baku</b> and part of the Cursor and Goup communities.</p>
   </div>
 </>),
     R: (<>
@@ -61,7 +61,7 @@ export const spreads: Record<string, Spread> = {
   <p>I lead a small product design team: setting up design processes, mentoring designers and working hand in hand with PMs, BAs and engineers, while staying hands-on.</p>
   <h4>What I bring to a team</h4>
   <ul className="dots">
-    <li>Clarity in rule-heavy domains, from BPMN to the final screen</li>
+    <li>Clarity in rule-heavy domains, from business process to the final screen</li>
     <li>Research that leads to decisions, not just reports</li>
     <li>Design systems and reusable flows that scale</li>
   </ul>
@@ -106,7 +106,7 @@ export const spreads: Record<string, Spread> = {
     R: (<><a className="scr" href="https://docs.google.com/document/d/1Kit1szq46VO-nvY-A-dz7lgkJH_e7bOc/edit#heading=h.ci9uwkksufde" target="_blank" rel="noopener"><img src="img/crm.jpg" alt="Contracts table in the AgrOne farmer portal" loading="lazy" /><span>Open in documentation ↗</span></a>
   <h4>What I did</h4>
   <ul className="dots">
-    <li>Mapped every role in BPMN and made status a first-class design element</li>
+    <li>Mapped every role in the business process and made status a first-class design element</li>
     <li>Used the ERD to build one adaptive land-certificate flow instead of five screens</li>
     <li>Designed reusable sub-flows shared by farmer and operator journeys</li>
     <li>Merged digital and paper signing into one “sign” action, tested with farmers</li>
@@ -177,7 +177,7 @@ export const spreads: Record<string, Spread> = {
   <div className="flow"><span style={{"--c":"#dfe5ff"} as React.CSSProperties}>Received</span><em>→</em><span style={{"--c":"#dfe5ff"} as React.CSSProperties}>Review</span><em>→</em><span style={{"--c":"#ffb08a"} as React.CSSProperties}>Sign</span><em>→</em><span style={{"--c":"#dfe5ff"} as React.CSSProperties}>Submitted</span><em>→</em><span style={{"--c":"#9fe86b"} as React.CSSProperties}>Active</span></div>
   <h4>My contribution</h4>
   <ul className="dots">
-    <li>Found the farmer journeys inside the larger BPMN</li>
+    <li>Found the farmer journeys inside the larger business process</li>
     <li>Designed field, geozone, monitoring and contract flows</li>
     <li>Defined contextual actions for every status</li>
   </ul>
@@ -256,7 +256,7 @@ export const spreads: Record<string, Spread> = {
   <p>Complexity lives between roles, states and actions, so that’s where I start.</p>
   <ol className="steps">
     <li style={{"--c":"#f0a6c8"} as React.CSSProperties}><i>a</i><div><b>Requirements</b><span>Roles and permissions, with BA and PM</span></div></li>
-    <li style={{"--c":"#fff1a8"} as React.CSSProperties}><i>b</i><div><b>BPMN</b><span>Handoffs, decisions, edge cases</span></div></li>
+    <li style={{"--c":"#fff1a8"} as React.CSSProperties}><i>b</i><div><b>Business process</b><span>Handoffs, decisions, edge cases</span></div></li>
     <li style={{"--c":"#9fe86b"} as React.CSSProperties}><i>c</i><div><b>Data model</b><span>Structure from the ERD</span></div></li>
     <li style={{"--c":"#ffb08a"} as React.CSSProperties}><i>d</i><div><b>UX strategy</b><span>Progressive disclosure, reusable flows</span></div></li>
     <li style={{"--c":"#c9d3ff"} as React.CSSProperties}><i>e</i><div><b>Screens</b><span>Every state, not just the happy path</span></div></li>
@@ -287,7 +287,7 @@ export const spreads: Record<string, Spread> = {
   <div className="comm">
     <div className="cm" style={{"--c":"#f0a6c8"} as React.CSSProperties}>
       <h3><i></i>Friends of Figma Baku</h3>
-      <p>Helping organize local events on design, AI and technology</p>
+      <p>Community builder: local events on design, AI and technology</p>
       <div className="shots">
         <figure className="shot"><img src="img/fof-1.jpg" alt="Firuza with a laptop at a Friends of Figma Baku event" loading="lazy" /><span className="hand">on the floor</span></figure>
         <figure className="shot"><img src="img/fof-2.jpg" alt="Friends of Figma Baku organizing team" loading="lazy" /><span className="hand">the team ♡</span></figure>
