@@ -4,8 +4,7 @@
    PICTURE: fuzzy lavender cover with a satin X ribbon, opening into collaged paper spreads with small UI sketches
    COLOUR and TYPE: paper white, fuzzy pink lead, lime support, tangerine accent; Instrument Serif + DM Sans + Caveat notes
    LAYOUT: one book centred on a desk, bookmark tabs below; pages stack and scroll as one under 760px */
-:root{color-scheme:light dark;--bg:light-dark(#efece8,#17161a);--ink:#1d1b1f;--soft:#6b6570;--paper:light-dark(#fffdf9,#efe9e1);--pink:#f0a6c8;--lime:#9fe86b;--orange:#ff6a2b;--line:#d9d2c8;--top:light-dark(#1d1b1f,#efe9e1);--mute:light-dark(#6b6570,#a8a1ab)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#efece8;--ink:#1d1b1f;--soft:#6b6570;--paper:#fffdf9;--pink:#f0a6c8;--lime:#9fe86b;--orange:#ff6a2b;--line:#d9d2c8;--top:#1d1b1f;--mute:#6b6570}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font-sans),system-ui,sans-serif;height:100vh;height:100svh;display:flex;flex-direction:column;overflow:hidden}
 h1,h2,h3{font-family:var(--font-serif),Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
@@ -19,8 +18,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top h1{font-size:20px;display:inline}.top p{display:inline;margin:0 0 0 10px;font-size:13px;color:var(--mute)}
 
 
-.desk{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(12px,2vh,24px) max(2vw,12px) 4px}
-.book{position:relative;flex:none;width:min(1440px,100%,calc((100svh - 150px)*1.48));aspect-ratio:1.48;perspective:2400px}
+.desk{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(8px,1.4vh,18px) max(1.5vw,10px) 2px}
+.book{position:relative;flex:none;width:min(1600px,100%,calc((100svh - 124px)*1.6));aspect-ratio:1.6;perspective:2400px}
 .stack{position:absolute;inset:3% 2% -1% 2%;border-radius:6px}
 .stack i{position:absolute;inset:0;border-radius:6px;background:var(--paper);box-shadow:0 1px 0 var(--line)}
 .stack i:nth-child(1){transform:rotate(-2.2deg) translate(-8px,6px);background:#fbe4ee}
@@ -57,7 +56,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .corner:hover span{bottom:72px}
 .corner[hidden]{display:none}
 
-.pg{position:relative;padding:clamp(18px,2.6vw,40px);overflow:auto;color:#1d1b1f;scrollbar-width:thin}
+.pg{position:relative;padding:clamp(18px,2.4vw,40px);overflow:hidden;color:#1d1b1f}
+.fit{transform-origin:top left}
 .pg.turn{animation:turn .55s cubic-bezier(.4,.1,.2,1)}.pg.turnb{animation:turnb .55s cubic-bezier(.4,.1,.2,1)}
 @keyframes turn{from{opacity:0;transform:translateY(26px) rotate(-.8deg)}}@keyframes turnb{from{opacity:0;transform:translateY(-26px) rotate(.8deg)}}
 .tape{position:absolute;width:110px;height:26px;background:repeating-linear-gradient(45deg,rgba(159,232,107,.75) 0 8px,rgba(200,245,160,.75) 8px 16px);transform:rotate(-8deg)}
@@ -73,12 +73,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .small{font-size:13px;color:#8a838e}
 
 
-.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:clamp(14px,2vh,22px);flex:none}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:clamp(10px,1.4vh,18px);flex:none}
 .tabs button{min-height:44px;padding:10px 18px 8px;border:0;border-radius:4px 4px 10px 10px;background:var(--c);color:#1d1b1f;font-size:15px;font-weight:500;box-shadow:0 2px 0 rgba(0,0,0,.12);transition:transform .2s}
 .tabs button:hover{transform:translateY(-3px)}
 .tabs button[aria-current=page]{transform:translateY(-6px);box-shadow:0 6px 0 rgba(0,0,0,.18)}
 .mnav{display:none}
-.scrollhint{margin:4px 0 6px;font-size:13px;color:var(--mute);flex:none}
+.scrollhint{margin:2px 0 4px;font-size:13px;color:var(--mute);flex:none}
 .scrollhint b{display:inline-block;animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateX(4px)}}
 
 
@@ -219,7 +219,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   .cover{inset:0}
   .hint{right:2%;top:-8%}
   .spread{position:relative;height:100%;grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start;overflow:auto;overscroll-behavior:contain}
-  .pg{overflow:visible}
+  .pg{overflow:visible}.fit{zoom:1!important}
   .book:not(.open) .spread{display:none}
   .spread::after{display:none}
   .pg+.pg{border-top:1px dashed var(--line)}
