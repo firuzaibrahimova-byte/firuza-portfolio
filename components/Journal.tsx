@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { spreads, views, tabOf } from '@/content/spreads';
 import { Peeks, CoverArt } from '@/components/decor';
 
@@ -69,6 +69,38 @@ export default function Journal() {
     spreadRef.current?.scrollTo({ top: 0 });
   }, [cur]);
 
+  // Keep every page inside the book on desktop: if a page's content is taller
+  // than the page, shrink it slightly instead of showing a scrollbar.
+  useLayoutEffect(() => {
+    const fit = () => {
+      const desktop = window.matchMedia('(min-width: 761px)').matches;
+      spreadRef.current?.querySelectorAll<HTMLElement>('.pg').forEach((pg) => {
+        const inner = pg.querySelector<HTMLElement>('.fit');
+        if (!inner) return;
+        inner.style.zoom = '1';
+        if (!desktop) return;
+        const cs = getComputedStyle(pg);
+        const room = pg.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+        let z = 1;
+        for (let i = 0; i < 4 && inner.scrollHeight * z > room + 1; i++) {
+          z = Math.max(0.6, z * (room / (inner.scrollHeight * z)) - 0.005);
+          inner.style.zoom = String(z);
+        }
+      });
+    };
+    fit();
+    const t = window.setTimeout(fit, 400);
+    const imgs = spreadRef.current?.querySelectorAll('img') ?? [];
+    imgs.forEach((im) => im.addEventListener('load', fit));
+    window.addEventListener('resize', fit);
+    document.fonts?.ready.then(fit);
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener('resize', fit);
+      imgs.forEach((im) => im.removeEventListener('load', fit));
+    };
+  }, [cur]);
+
   const open = cur !== 'cover';
   const idx = views.indexOf(cur);
   const activeTab = tabOf[cur] ?? cur;
@@ -100,10 +132,10 @@ export default function Journal() {
 
           <div className="spread" id="spread" aria-live="polite" ref={spreadRef}>
             <section className={`pg ${turn}`} id="pL" key={cur + '-L'}>
-              {spread?.L}
+              <div className="fit">{spread?.L}</div>
             </section>
             <section className={`pg ${turn}`} id="pR" key={cur + '-R'}>
-              {spread?.R}
+              <div className="fit">{spread?.R}</div>
             </section>
           </div>
 
